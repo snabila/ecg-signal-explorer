@@ -46,7 +46,7 @@ def calculate_rr_intervals(peaks, fs):
     return rr_intervals, mean_rr_interval
 
 def main():
-    raw_ecg, fs = load_ecg("../data/100")
+    raw_ecg, fs = load_ecg("data/100")
     duration = len(raw_ecg) / fs
     duration_min = duration / 60
 
@@ -64,18 +64,18 @@ def main():
         "heart_rate_bpm": round(heart_rate, 1)
     }
 
-    Path("../results").mkdir(
+    Path("results").mkdir(
         parents=True,
         exist_ok=True
     )
 
     pd.DataFrame([results]).to_csv(
-        "../results/summary.csv",
+        "results/summary.csv",
         index=False
     )
 
     pd.DataFrame({"rr_interval_s": rr_intervals}).to_csv(
-        "../results/rr_intervals.csv",
+        "results/rr_intervals.csv",
         index=False
     )
 
